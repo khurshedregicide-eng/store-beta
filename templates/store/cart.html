@@ -1,0 +1,19 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Корзина — NEXORA{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <span class="eyebrow">YOUR SHOPPING</span>
+        <h1>Корзина</h1>
+
+        <div id="cartItems" class="empty-state">
+            Твоя корзина пока пуста.
+        </div>
+
+        <div id="cartTotal"></div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,143 @@
+
+{% extends 'base.html' %}
+
+{% block title %}NEXORA — Главная{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="hero-text">
+            <span class="eyebrow">
+                ✦ НОВАЯ КОЛЛЕКЦИЯ
+            </span>
+
+            <h1>
+                Покупки нового
+                <span>уровня.</span>
+            </h1>
+
+            <p>
+                Открой для себя мир качественных товаров,
+                современного дизайна и лучших предложений.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/products/" class="btn btn-primary">
+                    Смотреть каталог →
+                </a>
+
+                <a href="#categories" class="btn btn-outline">
+                    Узнать больше
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <strong>1000+</strong>
+                    <small>Товаров</small>
+                </div>
+
+                <div>
+                    <strong>5000+</strong>
+                    <small>Клиентов</small>
+                </div>
+
+                <div>
+                    <strong>24/7</strong>
+                    <small>Поддержка</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-glow"></div>
+
+            <div class="hero-card">
+                <span class="hero-card-label">NEXORA COLLECTION</span>
+                <div class="hero-product-icon">✦</div>
+                <h3>Discover your style.</h3>
+                <p>Premium shopping experience.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="categories">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">КАТЕГОРИИ</span>
+                <h2>Исследуй каталог</h2>
+            </div>
+
+            <a href="/products/" class="text-link">
+                Все товары →
+            </a>
+        </div>
+
+        <div class="category-grid">
+            <a href="/products/?category=electronics" class="category-card">
+                <span>⌘</span>
+                <h3>Электроника</h3>
+                <p>Современные технологии</p>
+            </a>
+
+            <a href="/products/?category=fashion" class="category-card">
+                <span>◇</span>
+                <h3>Одежда</h3>
+                <p>Стиль на каждый день</p>
+            </a>
+
+            <a href="/products/?category=accessories" class="category-card">
+                <span>✧</span>
+                <h3>Аксессуары</h3>
+                <p>Детали имеют значение</p>
+            </a>
+
+            <a href="/products/?category=home" class="category-card">
+                <span>⌂</span>
+                <h3>Для дома</h3>
+                <p>Комфорт и уют</p>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="section products-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">НАШ ВЫБОР</span>
+                <h2>Популярные товары</h2>
+            </div>
+
+            <a href="/products/" class="text-link">
+                Смотреть все →
+            </a>
+        </div>
+
+        <div class="product-grid" id="featuredProducts">
+            <div class="loading-state">Загружаем товары...</div>
+        </div>
+
+    </div>
+</section>
+
+<section class="newsletter" id="about">
+    <div class="container newsletter-content">
+        <span class="eyebrow">NEXORA COMMUNITY</span>
+        <h2>Покупай с удовольствием.</h2>
+        <p>Открой для себя новый опыт онлайн-покупок.</p>
+        <a href="/products/" class="btn btn-primary">
+            Начать покупки →
+        </a>
+    </div>
+</section>
+
+{% endblock %}

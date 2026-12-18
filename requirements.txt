@@ -1,0 +1,14 @@
+
+Django>=5.2,<6.0
+djangorestframework
+djangorestframework-simplejwt
+django-filter
+django-cors-headers
+drf-spectacular
+psycopg[binary]
+redis
+celery
+stripe
+Pillow
+python-decouple
+gunicorn

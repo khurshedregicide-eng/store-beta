@@ -1,0 +1,119 @@
+{% extends 'base.html' %} {% load static %}
+
+{% block title %}Профиль — NEXORA{% endblock %}
+
+{% block content %}
+
+<section class="section">
+<div class="container">
+
+    <span class="eyebrow">MY ACCOUNT</span>
+
+    <h1>Личный кабинет</h1>
+
+    <p>Добро пожаловать в личный кабинет NEXORA.</p>
+
+    <div id="profileInfo" class="auth-card">
+        <p>Загружаем профиль...</p>
+    </div>
+
+    <div class="profile-actions">
+        <button
+            class="btn btn-primary"
+            onclick="Auth.logout()"
+            type="button">
+            Выйти из аккаунта
+        </button>
+    </div>
+
+</div>
+
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("profileInfo");
+
+    if (!API.getToken()) {
+        window.location.href = "/login/";
+        return;
+    }
+
+    try {
+        const user = await Auth.getProfile();
+
+        container.innerHTML = "";
+
+        const title = document.createElement("h2");
+        title.textContent = "Мой профиль";
+        container.appendChild(title);
+
+        const fields = {
+            "Email": user.email,
+            "Имя": user.first_name,
+            "Фамилия": user.last_name,
+            "Полное имя": user.full_name,
+            "Телефон": user.phone,
+            "Роль": user.role,
+            "Дата регистрации": user.date_joined
+        };
+
+        function addField(label, value) {
+            if (!value) return;
+
+            const row = document.createElement("div");
+            row.className = "profile-row";
+
+            const name = document.createElement("strong");
+            name.textContent = label;
+
+            const content = document.createElement("span");
+            content.textContent = value;
+
+            row.append(name, content);
+            container.appendChild(row);
+        }
+
+        Object.entries(fields).forEach(([label, value]) => {
+            addField(label, value);
+        });
+
+        const profile = user.profile || {};
+
+        const profileTitle = document.createElement("h2");
+        profileTitle.textContent = "Личная информация";
+        profileTitle.style.marginTop = "30px";
+
+        container.appendChild(profileTitle);
+
+        const profileFields = {
+            "Адрес": profile.address,
+            "Город": profile.city,
+            "Страна": profile.country,
+            "Почтовый индекс": profile.postal_code,
+            "Дата рождения": profile.birth_date
+        };
+
+        Object.entries(profileFields).forEach(([label, value]) => {
+            addField(label, value);
+        });
+
+        if (profile.avatar) {
+            const avatar = document.createElement("img");
+            avatar.src = profile.avatar;
+            avatar.alt = "Аватар пользователя";
+            avatar.className = "profile-avatar";
+
+            container.prepend(avatar);
+        }
+
+    } catch (error) {
+        container.textContent = "Ошибка загрузки профиля: " + error.message;
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Товар — NEXORA{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div id="productDetail" class="empty-state">
+            Загружаем информацию о товаре...
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.PRODUCT_ID = {{ product_id }};
+</script>
+<script src="/static/js/product-detail.js"></script>
+{% endblock %}

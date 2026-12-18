@@ -1,0 +1,46 @@
+
+{% load static %}
+
+<header class="navbar">
+    <div class="container nav-content">
+
+        <a href="/" class="logo">
+            NEXORA<span>.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Главная</a>
+            <a href="/products/">Каталог</a>
+            <a href="/#categories">Категории</a>
+            <a href="/#about">О магазине</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="icon-btn" id="searchToggle" aria-label="Поиск">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m16 16 4 4"></path>
+                </svg>
+            </button>
+
+            <a href="/cart/" class="icon-btn" aria-label="Корзина">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 3h2l2.5 12h11L21 7H6"></path>
+                    <circle cx="10" cy="20" r="1"></circle>
+                    <circle cx="18" cy="20" r="1"></circle>
+                </svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+
+            <a href="/login/" class="btn btn-primary" id="authButton">
+                Войти
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenu">
+                ☰
+            </button>
+
+        </div>
+    </div>
+</header>

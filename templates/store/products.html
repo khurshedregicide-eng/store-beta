@@ -1,0 +1,27 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Каталог — NEXORA{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <span class="eyebrow">NEXORA STORE</span>
+        <h1>Каталог товаров</h1>
+
+        <div style="margin:25px 0">
+            <input id="productSearch"
+                   placeholder="Поиск товаров..."
+                   class="store-input">
+        </div>
+
+        <div class="product-grid" id="featuredProducts">
+            <div class="loading-state">Загружаем товары...</div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/catalog.js"></script>
+{% endblock %}
